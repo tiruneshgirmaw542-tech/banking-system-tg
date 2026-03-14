@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Your Trusted Banking Partner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>SecureBank</p>
+        <small>Loading your secure banking experience...</small>
+    </div>
+
+    <!-- NAVIGATION BAR (Visible on Home & Dashboard) -->
+    <nav class="navbar" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-university"></i>
+                <span>SecureBank</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" onclick="showHomePage()" class="nav-link active">Home</a>
+                <a href="#" onclick="showDashboard()" class="nav-link">Dashboard</a>
+                <a href="#" onclick="showAccounts()" class="nav-link">Accounts</a>
+                <a href="#" onclick="showTransfers()" class="nav-link">Transfers</a>
+                <a href="#" onclick="showPayments()" class="nav-link">Payments</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <button class="btn-login" onclick="showLoginPage()">Login</button>
+                <button class="btn-register" onclick="showRegisterPage()">Register</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName">John Doe</span>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA - Different pages will be shown here -->
+    <div class="main-content-area" id="mainContentArea">
+        <!-- HOME PAGE (Default View) -->
+        <div id="homePage" class="page active-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Welcome to SecureBank</h1>
+                    <p>Your trusted partner for a secure financial future. Experience banking with confidence.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showLoginPage()">
+                            <i class="fas fa-sign-in-alt"></i> Get Started
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('features')">
+                            <i class="fas fa-play-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://via.placeholder.com/600x400/667eea/ffffff?text=Secure+Banking" alt="Banking">
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section" id="features">
+                <h2>Why Choose SecureBank?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Bank-Grade Security</h3>
+                        <p>Your money and data are protected with advanced encryption and security measures.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>24/7 Mobile Banking</h3>
+                        <p>Access your accounts anytime, anywhere with our responsive platform.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Instant Transfers</h3>
+                        <p>Send money instantly to any account with real-time processing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Customer Support</h3>
+                        <p>Our dedicated support team is always here to help you.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-item">
+                <h3>10M+</h3>
+                <p>Happy Customers</p>
+            </div>
+                <div class="stat-item">
+                    <h3>$50B+</h3>
+                    <p>Assets Managed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Customer Support</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>Countries Served</p>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services-section">
+                <h2>Our Banking Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Personal Banking</h3>
+                        <p>Manage your daily finances with ease</p>
+                        <a href="#" onclick="showLoginPage()">Learn More →</a>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Business Banking</h3>
+                        <p>Solutions for your business growth</p>
+                        <a href="#" onclick="showLoginPage()">Learn More →</a>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h3>Savings Accounts</h3>
+                        <p>Grow your wealth with high interest</p>
+                        <a href="#" onclick="showLoginPage()">Learn More →</a>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Credit Cards</h3>
+                        <p>Rewards and benefits for every spend</p>
+                        <a href="#" onclick="showLoginPage()">Learn More →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials-section">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"SecureBank has transformed how I manage my finances. Their mobile app is incredibly user-friendly!"</p>
+                        <div class="customer-info">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <small>Customer since 2023</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"The security features give me peace of mind. I recommend SecureBank to all my friends and family."</p>
+                        <div class="customer-info">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Michael Chen</h4>
+                                <small>Customer since 2022</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"Customer service is exceptional. They resolved my issue within minutes. Best banking experience!"</p>
+                        <div class="customer-info">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Emily Rodriguez</h4>
+                                <small>Customer since 2024</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div id="loginPage" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-university"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Login to your SecureBank account</p>
+                    </div>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="loginUsername" placeholder="Username or Email" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showRegisterPage()">Register here</a></p>
+                    </div>
+                    <div class="demo-credentials">
+                        <p><i class="fas fa-info-circle"></i> Demo Login:</p>
+                        <small>Username: user@demo.com | Password: demo123</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTER PAGE -->
+        <div id="registerPage" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Create Account</h2>
+                        <p>Join SecureBank today</p>
+                    </div>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regFullName" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="regPhone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPassword" placeholder="Password" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+                        </div>
+                        <div class="terms-checkbox">
+                            <label>
+                                <input type="checkbox" required> I agree to the <a href="#">Terms & Conditions</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-auth">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showLoginPage()">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE (Shown after login) -->
+        <div id="dashboardPage" class="page">
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-header">
+                        <i class="fas fa-university"></i>
+                        <span>SecureBank</span>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <a href="#" onclick="showDashboardHome()" class="sidebar-link active">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" onclick="showAccounts()" class="sidebar-link">
+                            <i class="fas fa-wallet"></i>
+                            <span>Accounts</span>
+                        </a>
+                        <a href="#" onclick="showTransfers()" class="sidebar-link">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Transfers</span>
+                        </a>
+                        <a href="#" onclick="showPayments()" class="sidebar-link">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                        <a href="#" onclick="showHistory()" class="sidebar-link">
+                            <i class="fas fa-history"></i>
+                            <span>History</span>
+                        </a>
+                        <a href="#" onclick="showProfile()" class="sidebar-link">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <p class="user-name" id="dashboardUserName">John Doe</p>
+                                <p class="user-email" id="dashboardUserEmail">john@email.com</p>
+                            </div>
+                        </div>
+                        <button class="logout-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Main Content -->
+                <div class="dashboard-main">
+                    <!-- Dashboard Home -->
+                    <div id="dashboardHome" class="dashboard-content active-content">
+                        <div class="welcome-header">
+                            <h1>Welcome back, <span id="welcomeName">John</span>! 👋</h1>
+                            <p>Here's your financial summary for today</p>
+                        </div>
+
+                        <!-- Balance Cards -->
+                        <div class="balance-cards">
+                            <div class="balance-card primary">
+                                <div class="card-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="card-details">
+                                    <p>Total Balance</p>
+                                    <h2>$45,678.90</h2>
+                                    <small class="positive">↑ 12.5% from last month</small>
+                                </div>
+                            </div>
+                            <div class="balance-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="card-details">
+                                    <p>Income (March)</p>
+                                    <h2>$5,250.00</h2>
+                                    <small class="positive">↑ 8.3%</small>
+                                </div>
+                            </div>
+                            <div class="balance-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="card-details">
+                                    <p>Expenses (March)</p>
+                                    <h2>$1,850.00</h2>
+                                    <small class="negative">↓ 5.2%</small>
+                                </div>
+                            </div>
+                            <div class="balance-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="card-details">
+                                    <p>Savings Goal</p>
+                                    <h2>$10,000</h2>
+                                    <small>75% completed</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions & Quick Actions -->
+                        <div class="dashboard-grid">
+                            <div class="recent-transactions">
+                                <div class="section-header">
+                                    <h3>Recent Transactions</h3>
+                                    <a href="#" onclick="showHistory()">View All</a>
+                                </div>
+                                <div class="transaction-list" id="recentTransactions">
+                                    <!-- Transactions will be loaded here -->
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+                                <h3>Quick Actions</h3>
+                                <div class="action-grid">
+                                    <button class="action-btn" onclick="showTransfers()">
+                                        <i class="fas fa-exchange-alt"></i>
+                                        <span>Transfer</span>
+                                    </button>
+                                    <button class="action-btn" onclick="showPayments()">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Pay Bills</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-qrcode"></i>
+                                        <span>Scan & Pay</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-file-invoice"></i>
+                                        <span>Statements</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-phone-alt"></i>
+                                        <span>Recharge</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-gift"></i>
+                                        <span>Offers</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accounts Overview -->
+                        <div class="accounts-overview">
+                            <h3>Your Accounts</h3>
+                            <div class="accounts-list" id="accountsOverview">
+                                <!-- Accounts will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accounts Content -->
+                    <div id="accountsContent" class="dashboard-content">
+                        <h2>Your Accounts</h2>
+                        <div class="accounts-grid" id="accountsFullList">
+                            <!-- Full accounts list will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Transfers Content -->
+                    <div id="transfersContent" class="dashboard-content">
+                        <h2>Transfer Money</h2>
+                        <div class="transfer-container">
+                            <form id="transferForm" onsubmit="handleTransfer(event)">
+                                <div class="form-group">
+                                    <label>From Account</label>
+                                    <select id="fromAccount" required>
+                                        <option value="">Select account</option>
+                                        <option value="checking">Checking Account (****1234) - $5,430.50</option>
+                                        <option value="savings">Savings Account (****5678) - $20,000.00</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>To Account</label>
+                                    <input type="text" id="toAccount" placeholder="Enter account number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <div class="amount-input">
+                                        <span>$</span>
+                                        <input type="number" id="amount" placeholder="0.00" min="1" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <input type="text" id="transferDescription" placeholder="Enter description">
+                                </div>
+                                <button type="submit" class="btn-transfer">
+                                    <i class="fas fa-paper-plane"></i> Transfer Now
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Payments Content -->
+                    <div id="paymentsContent" class="dashboard-content">
+                        <h2>Bill Payments</h2>
+                        <div class="bills-grid" id="billsList">
+                            <!-- Bills will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- History Content -->
+                    <div id="historyContent" class="dashboard-content">
+                        <h2>Transaction History</h2>
+                        <div class="filters">
+                            <input type="text" placeholder="Search transactions..." class="search-input">
+                            <select class="filter-select">
+                                <option>All Transactions</option>
+                                <option>Credits</option>
+                                <option>Debits</option>
+                                <option>Transfers</option>
+                                <option>Payments</option>
+                            </select>
+                            <input type="date" class="date-input">
+                        </div>
+                        <div class="transactions-full-list" id="fullTransactionsList">
+                            <!-- Full transaction history will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Profile Content -->
+                    <div id="profileContent" class="dashboard-content">
+                        <h2>Profile Settings</h2>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="profile-info">
+                                    <h3 id="profileName">John Doe</h3>
+                                    <p id="profileEmail">john.doe@email.com</p>
+                                    <p id="profilePhone">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="profile-details">
+                                <div class="detail-item">
+                                    <label>Account Type</label>
+                                    <p>Premium Customer</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Member Since</label>
+                                    <p>January 2025</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Last Login</label>
+                                    <p>Today, 10:30 AM</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Address</label>
+                                    <p>123 Main St, New York, NY 10001</p>
+                                </div>
+                            </div>
+                            <button class="edit-profile-btn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGOUT PAGE (Shown after logout) -->
+        <div id="logoutPage" class="page">
+            <div class="logout-container">
+                <div class="logout-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>You've Been Logged Out</h2>
+                    <p>Thank you for using SecureBank. You have been successfully logged out.</p>
+                    <p class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        For security reasons, please close your browser if you're on a shared device.
+                    </p>
+                    <div class="logout-actions">
+                        <button class="btn-primary" onclick="showLoginPage()">
+                            <i class="fas fa-sign-in-alt"></i> Login Again
+                        </button>
+                        <button class="btn-secondary" onclick="showHomePage()">
+                            <i class="fas fa-home"></i> Return to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Visible on Home Page) -->
+    <footer class="footer" id="mainFooter">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-university"></i>
+                    <span>SecureBank</span>
+                </div>
+                <p>Your trusted partner for a secure financial future.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showHomePage()">Home</a></li>
+                    <li><a href="#" onclick="showLoginPage()">Login</a></li>
+                    <li><a href="#" onclick="showRegisterPage()">Register</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Personal Banking</a></li>
+                    <li><a href="#">Business Banking</a></li>
+                    <li><a href="#">Loans</a></li>
+                    <li><a href="#">Credit Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 1-800-BANKING</li>
+                    <li><i class="fas fa-envelope"></i> support@securebank.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> New York, NY 10001</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SecureBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Message Modal -->
+    <div class="modal" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle" id="modalIcon"></i>
+                <h3 id="modalTitle"></h3>
+            </div>
+            <p id="modalMessage"></p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
